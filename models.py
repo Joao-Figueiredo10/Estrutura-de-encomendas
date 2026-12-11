@@ -1,5 +1,7 @@
 from sqlalchemy import ForeignKey, create_engine, event, Column, Integer, String, Float, Boolean, Date
 from sqlalchemy.orm import sessionmaker, declarative_base
+from datetime import datetime
+import json
 
 db = create_engine("sqlite:///encomendas.db")
 Base = declarative_base()
@@ -59,6 +61,20 @@ class Encomenda(Base):
     def __str__(self):
         return f"Encomenda(id={self.id}, data={self.data}, cliente={self.cliente}, estado='{self.estado}')"
 
+    def json(self):
+        return {
+            "data_encomenda": self.data_encomenda,
+        }
+
+    @classmethod
+    def estado_em_execucao(cls):
+        Ssession = sessionmaker
+        with session (bind=db) as session:
+            sql = session.query(cls).filter(cls.estado == "Em execução")
+            lista_encomendas = []
+
+
+        
 class LinhaEncomenda(Base):
     __tablename__ = "linhas_encomenda"
     id = Column("id", Integer, primary_key=True, autoincrement=True)

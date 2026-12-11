@@ -1,5 +1,6 @@
 from resources import *
 from models import *
+from datetime import datetime
 
 # c1 =Cliente("Ana Mendes", "ana.mendes@email.com", "91234567")
 # c2 =Cliente("Rui Mendes", "Rui.mendes@email.com", "93234567")
@@ -17,3 +18,17 @@ from models import *
 
 # for produto in lista_produtos:
 #     registar_produto(produto)
+
+# e1=Encomenda(datetime(2026,12,10), 1) 
+# e2=Encomenda(datetime(2026,12,10), 2) 
+# e3=Encomenda(datetime(2026,12,11), 3, "Em execução") 
+# lista_encomendas= [e1,e2,e3]
+
+# for encomenda in lista_encomendas:
+#     registar_encomenda(encomenda)
+
+# e4=Encomenda(datetime(2026,12,11), 4, "Em execução") 
+# registar_encomenda(e4)
+
+Encomenda.estado_em_execucao
+
