@@ -64,6 +64,7 @@ class Encomenda(Base):
     def json(self):
         return {
             "data_encomenda": self.data_encomenda,
+            "cliente": self.cliente,
         }
 
     @classmethod
