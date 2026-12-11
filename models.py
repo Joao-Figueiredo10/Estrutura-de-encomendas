@@ -1,7 +1,6 @@
 from sqlalchemy import ForeignKey, create_engine, event, Column, Integer, String, Float, Boolean, Date
 from sqlalchemy.orm import sessionmaker, declarative_base
 
-
 db = create_engine("sqlite:///encomendas.db")
 Base = declarative_base()
 
